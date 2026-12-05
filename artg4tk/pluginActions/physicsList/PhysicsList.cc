@@ -36,6 +36,9 @@ artg4tk::PhysicsListService::PhysicsListService(fhicl::ParameterSet const& p)
   , enableBertiniAngularEmissionsAs112_(p.get<bool>("enableBertiniAngularEmissionsAs112",true))
   , enableBertiniNucleiModelAs112_(p.get<bool>("enableBertiniNucleiModelAs112",true))
 #endif
+#if G4VERSION_NUMBER >= 1150
+  , enableParticleHPCorrelatedSampling_(p.get<bool>("enableParticleHPCorrelatedSampling", false))
+#endif
   , enableOptical_(p.get<bool>("enableOptical", true))
   , enableCerenkov_(p.get<bool>("enableCerenkov", false))
   , CerenkovStackPhotons_(p.get<bool>("CerenkovStackPhotons", false))
@@ -66,6 +69,10 @@ artg4tk::PhysicsListService::makePhysicsList()
   auto hadparam = G4HadronicParameters::Instance();
   std::cout << "enableNuDEX " << enableNuDEX_ << std::endl;
   hadparam->SetEnableNUDEX(enableNuDEX_);
+#if G4VERSION_NUMBER >= 1150
+  std::cout << "enableParticleHPCorrelatedSampling " << enableParticleHPCorrelatedSampling_ << std::endl;
+  hadparam->SetEnableParticleHPCorrelatedSampling(enableParticleHPCorrelatedSampling_);
+#endif
 #if G4VERSION_NUMBER < 9999
   // these are subject to elimination in future versions
   std::cout << "enableBertini as 11_2:  "

@@ -37,6 +37,10 @@ namespace artg4tk {
     bool enableBertiniAngularEmissionsAs112_;
     bool enableBertiniNucleiModelAs112_;
 #endif
+#if G4VERSION_NUMBER >= 1150
+    // ParticleHP: correlated sampling of inclusive (MT5, e.g. G4TENDL) final-state data
+    bool enableParticleHPCorrelatedSampling_;
+#endif
 
     //-----------------------------------------------------------------------------------
     // Optical configuration parameters
